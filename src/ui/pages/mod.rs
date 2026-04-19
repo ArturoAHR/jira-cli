@@ -1,3 +1,4 @@
+use std::any::Any;
 use std::rc::Rc;
 
 use anyhow::Result;
@@ -14,6 +15,7 @@ use page_helpers::*;
 pub trait Page {
     fn draw_page(&self) -> Result<()>;
     fn handle_input(&self, input: &str) -> Result<Option<Action>>;
+    fn as_any(&self) -> &dyn Any;
 }
 
 pub struct HomePage {
@@ -74,6 +76,10 @@ impl Page for HomePage {
                 Ok(None)
             }
         }
+    }
+
+    fn as_any(&self) -> &dyn Any {
+        self
     }
 }
 
@@ -169,17 +175,21 @@ impl Page for EpicDetail {
             }
         }
     }
+
+    fn as_any(&self) -> &dyn Any {
+        self
+    }
 }
 
 pub struct StoryDetail {
     pub epic_id: u32,
     pub story_id: u32,
-    pub db: Rc<JiraDatabase>,
+    pub database: Rc<JiraDatabase>,
 }
 
 impl Page for StoryDetail {
     fn draw_page(&self) -> Result<()> {
-        let db_state = self.db.read_db()?;
+        let db_state = self.database.read_db()?;
         let story = db_state
             .stories
             .get(&self.story_id)
@@ -216,6 +226,10 @@ impl Page for StoryDetail {
             })),
             _ => Ok(None),
         }
+    }
+
+    fn as_any(&self) -> &dyn Any {
+        self
     }
 }
 
@@ -417,7 +431,7 @@ mod tests {
             let page = StoryDetail {
                 epic_id,
                 story_id,
-                db,
+                database: db,
             };
             assert_eq!(page.draw_page().is_ok(), true);
         }
@@ -438,7 +452,7 @@ mod tests {
             let page = StoryDetail {
                 epic_id,
                 story_id,
-                db,
+                database: db,
             };
             assert_eq!(page.handle_input("").is_ok(), true);
         }
@@ -459,7 +473,7 @@ mod tests {
             let page = StoryDetail {
                 epic_id,
                 story_id: 999,
-                db,
+                database: db,
             };
             assert_eq!(page.draw_page().is_err(), true);
         }
@@ -480,7 +494,7 @@ mod tests {
             let page = StoryDetail {
                 epic_id,
                 story_id,
-                db,
+                database: db,
             };
 
             let p = "p";
