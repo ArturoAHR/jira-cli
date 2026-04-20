@@ -25,7 +25,6 @@ impl Page for HomePage {
         println!("----------------------------- EPICS -----------------------------");
         println!("     id     |               name               |      status      ");
 
-        // TODO: print out epics using get_column_string(). also make sure the epics are sorted by id
         let db_state = self.database.read_db()?;
 
         db_state
@@ -50,7 +49,6 @@ impl Page for HomePage {
     }
 
     fn handle_input(&self, input: &str) -> Result<Option<Action>> {
-        // match against the user input and return the corresponding action. If the user input was invalid return None.
         let db_state = self.database.read_db()?;
         let epic_ids = db_state
             .epics
@@ -98,8 +96,6 @@ impl Page for EpicDetail {
         println!("------------------------------ EPIC ------------------------------");
         println!("  id  |     name     |         description         |    status    ");
 
-        // TODO: print out epic details using get_column_string()
-
         println!(
             "{}|{}|{}|{}",
             get_column_string(&self.epic_id.to_string(), 6),
@@ -126,8 +122,6 @@ impl Page for EpicDetail {
                 )
             });
 
-        // TODO: print out stories using get_column_string(). also make sure the stories are sorted by id
-
         println!();
         println!();
 
@@ -139,7 +133,6 @@ impl Page for EpicDetail {
     }
 
     fn handle_input(&self, input: &str) -> Result<Option<Action>> {
-        // match against the user input and return the corresponding action. If the user input was invalid return None.
         let db_state = self.database.read_db()?;
         let story_ids = db_state
             .stories
