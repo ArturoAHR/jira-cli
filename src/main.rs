@@ -33,11 +33,15 @@ fn main() {
         if let Err(err) = current_page.draw_page() {
             println!("Error rendering page: {}\nPress enter to go back...", err);
             wait_for_key_press();
+            if let Err(err) = navigator.handle_action(models::Action::NavigateToPreviousPage) {
+                println!("Error going back: {}\nClosing the program.", err);
+            }
+            continue;
         }
 
         let input = get_user_input();
 
-        if let Ok(Some(action)) = current_page.handle_input(&input.trim()) {
+        if let Ok(Some(action)) = current_page.handle_input(&input) {
             if let Err(err) = navigator.handle_action(action) {
                 println!("Error handling input: {}\nPress enter to continue...", err);
                 wait_for_key_press();
