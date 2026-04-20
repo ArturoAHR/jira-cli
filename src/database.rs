@@ -152,7 +152,10 @@ impl Database for JSONFileDatabase {
     }
 
     fn write_db(&self, db_state: &DBState) -> Result<()> {
-        let mut db_file = fs::OpenOptions::new().write(true).open(&self.file_path)?;
+        let mut db_file = fs::OpenOptions::new()
+            .write(true)
+            .truncate(true)
+            .open(&self.file_path)?;
 
         let db_json = serde_json::to_string_pretty(db_state)?;
 
