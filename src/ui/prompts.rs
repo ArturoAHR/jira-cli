@@ -42,10 +42,10 @@ fn create_epic_prompt() -> Epic {
 fn create_story_prompt() -> Story {
     print_prompt_separator();
 
-    println!("Epic Name:");
+    println!("Story Name:");
     let story_name = get_user_input();
 
-    println!("Epic Description:");
+    println!("Story Description:");
     let story_description = get_user_input();
 
     Story::new(story_name, story_description)
