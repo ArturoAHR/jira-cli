@@ -63,6 +63,8 @@ impl Navigator {
                 if delete {
                     self.database.delete_epic(epic_id)?;
                 }
+
+                self.pages.pop();
             }
             Action::CreateStory { epic_id } => {
                 let new_story = (self.prompts.create_story)();
@@ -82,6 +84,8 @@ impl Navigator {
                 if delete {
                     self.database.delete_story(epic_id, story_id)?;
                 }
+
+                self.pages.pop();
             }
             Action::Exit => {
                 self.pages.clear();
