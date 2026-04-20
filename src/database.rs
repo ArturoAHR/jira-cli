@@ -1,10 +1,9 @@
 use std::{
-    fs::{self, File},
+    fs::{self},
     io::Write,
-    ops::Deref,
 };
 
-use anyhow::{Context, Error, Result, anyhow};
+use anyhow::{Error, Result, anyhow};
 
 use crate::models::{DBState, Epic, Status, Story};
 

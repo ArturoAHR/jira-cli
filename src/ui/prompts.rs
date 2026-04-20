@@ -36,12 +36,7 @@ fn create_epic_prompt() -> Epic {
     println!("Epic Description:");
     let epic_description = get_user_input();
 
-    Epic {
-        name: epic_name,
-        description: epic_description,
-        status: Status::Open,
-        stories: Vec::new(),
-    }
+    Epic::new(epic_name, epic_description)
 }
 
 fn create_story_prompt() -> Story {
@@ -53,11 +48,7 @@ fn create_story_prompt() -> Story {
     println!("Epic Description:");
     let story_description = get_user_input();
 
-    Story {
-        name: story_name,
-        description: story_description,
-        status: Status::Open,
-    }
+    Story::new(story_name, story_description)
 }
 
 fn delete_epic_prompt() -> bool {

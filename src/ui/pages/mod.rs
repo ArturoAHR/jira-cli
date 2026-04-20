@@ -7,7 +7,6 @@ use itertools::Itertools;
 
 use crate::database::JiraDatabase;
 use crate::models::Action;
-use crate::models::Epic;
 
 mod page_helpers;
 use page_helpers::*;
