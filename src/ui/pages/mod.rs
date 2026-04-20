@@ -33,10 +33,10 @@ impl Page for HomePage {
             .sorted_by_key(|&(id, _)| *id)
             .for_each(|(id, epic)| {
                 println!(
-                    "{}|{}|{}",
-                    get_column_string(&id.to_string(), 12),
-                    get_column_string(&epic.name, 34),
-                    get_column_string(&format!("{}", &epic.status), 18)
+                    " {} | {} | {}",
+                    get_column_string(&id.to_string(), 10),
+                    get_column_string(&epic.name, 32),
+                    get_column_string(&format!("{}", &epic.status), 16)
                 )
             });
 
@@ -97,11 +97,11 @@ impl Page for EpicDetail {
         println!("  id  |     name     |         description         |    status    ");
 
         println!(
-            "{}|{}|{}|{}",
-            get_column_string(&self.epic_id.to_string(), 6),
-            get_column_string(&epic.name, 14),
-            get_column_string(&epic.description, 29),
-            get_column_string(&format!("{}", &epic.status), 14)
+            " {} | {} | {} | {}",
+            get_column_string(&self.epic_id.to_string(), 4),
+            get_column_string(&epic.name, 12),
+            get_column_string(&epic.description, 27),
+            get_column_string(&format!("{}", &epic.status), 12)
         );
 
         println!();
@@ -112,13 +112,14 @@ impl Page for EpicDetail {
         db_state
             .stories
             .iter()
+            .filter(|(id, _)| epic.stories.contains(id))
             .sorted_by_key(|&(id, _)| *id)
             .for_each(|(id, story)| {
                 println!(
-                    "{}|{}|{}",
-                    get_column_string(&id.to_string(), 12),
-                    get_column_string(&story.name, 34),
-                    get_column_string(&format!("{}", &story.status), 18)
+                    " {} | {} | {}",
+                    get_column_string(&id.to_string(), 10),
+                    get_column_string(&story.name, 32),
+                    get_column_string(&format!("{}", &story.status), 16)
                 )
             });
 
@@ -191,11 +192,11 @@ impl Page for StoryDetail {
         println!("  id  |     name     |         description         |    status    ");
 
         println!(
-            "{}|{}|{}|{}",
-            get_column_string(&self.story_id.to_string(), 6),
-            get_column_string(&story.name, 14),
-            get_column_string(&story.description, 29),
-            get_column_string(&format!("{}", &story.status), 14)
+            " {} | {} | {} | {}",
+            get_column_string(&self.story_id.to_string(), 4),
+            get_column_string(&story.name, 12),
+            get_column_string(&story.description, 27),
+            get_column_string(&format!("{}", &story.status), 12)
         );
 
         println!();
